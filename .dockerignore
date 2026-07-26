@@ -1,0 +1,10 @@
+.gradle
+.idea
+.git
+build
+.mvn
+.settings
+.classpath
+.project
+**/node_modules
+**/dist

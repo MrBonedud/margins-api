@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: margins-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/margins}
+    username: ${SPRING_DATASOURCE_USERNAME:margins}
+    password: ${SPRING_DATASOURCE_PASSWORD:margins}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+  cache:
+    type: redis
+app:
+  books:
+    google-books-base-url: https://www.googleapis.com/books/v1
+    google-books-api-key: ${APP_BOOKS_GOOGLE_BOOKS_API_KEY:}
+    cache-ttl: PT1H
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+security:
+  jwt:
+    issuer: ${JWT_ISSUER:margins-api}
+    secret: ${JWT_SECRET:VGhpcy1zZWNyZXQtbXVzdC1iZS1sb25nLWVub3VnaC1hbmQtYmFzZTY0LXVucGFkZC0xMjM0NTY3ODkwMTI=}
+    access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:PT15M}
+    refresh-token-ttl: ${JWT_REFRESH_TOKEN_TTL:P7D}

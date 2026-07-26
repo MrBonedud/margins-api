@@ -1,0 +1,7 @@
+short break: docker compose stop
+
+resume work: docker compose start or docker compose up -d
+
+full reset: docker compose down
+
+data wipe: docker compose down -v

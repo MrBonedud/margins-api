@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=margins'
+      - 'POSTGRES_PASSWORD=margins'
+      - 'POSTGRES_USER=margins'
+    ports:
+      - '5433:5432'
+  redis:
+    image: 'redis:latest'
+    ports:
+      - '6379:6379'
+  pgadmin:
+    image: 'dpage/pgadmin4:latest'
+    environment:
+      - 'PGADMIN_DEFAULT_EMAIL=admin@margins.local'
+      - 'PGADMIN_DEFAULT_PASSWORD=margins'
+      - 'PGADMIN_LISTEN_PORT=80'
+    ports:
+      - '5050:80'
+    depends_on:
+      - postgres
